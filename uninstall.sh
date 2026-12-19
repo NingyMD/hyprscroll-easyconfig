@@ -49,22 +49,3 @@ hyprctl reload >/dev/null 2>&1 || true
 command -v omarchy >/dev/null 2>&1 && omarchy menu refresh >/dev/null 2>&1 || true
 
 echo "omarchy-hyprscroll-easyconfig uninstalled and plugin settings reset to factory defaults (4.0)."
-
-# 6. Verify everything is clean, then delete this repository folder and uninstall script
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-if [ ! -e "$BIN_DIR/hyprscroll-ctl" ] && \
-   [ ! -e "$HYPR_DIR/hyprscroll-defaults.lua" ] && \
-   [ ! -e "$HYPR_DIR/hyprscroll-live.lua" ] && \
-   ! grep -q "omarchy-hyprscroll-easyconfig" "$HYPR_DIR/hyprland.lua" 2>/dev/null && \
-   ! grep -q "omarchy-hyprscroll-easyconfig" "$HYPR_DIR/autostart.lua" 2>/dev/null; then
-    echo "omarchy-hyprscroll-easyconfig uninstalled and reset to factory defaults (4.0)."
-    # Safety check: only delete if folder name matches the repo to prevent accidental rm -rf
-    if [ "$(basename "$SCRIPT_DIR")" = "omarchy-hyprscroll-easyconfig" ]; then
-        cd "$HOME" && rm -rf "$SCRIPT_DIR"
-    else
-        rm -f "${BASH_SOURCE[0]}"
-    fi
-else
-    echo "Warning: Some files or config hooks could not be removed; keeping $SCRIPT_DIR."
-fi
