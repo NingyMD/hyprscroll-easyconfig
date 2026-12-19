@@ -30,8 +30,8 @@ bash -c '
   files=(~/.local/bin/hyprscroll-ctl ~/.config/hypr/hyprscroll-defaults.lua ~/.config/hypr/hyprscroll-live.lua)
   configs=(~/.config/hypr/hyprland.lua ~/.config/hypr/autostart.lua ~/.config/omarchy/extensions/omarchy-menu.jsonc)
   found=0
-  for f in "\({files[@]}"; do [ -e "\)f" ] && echo "LEFTOVER FILE: \$f" && found=1; done
-  for c in "\${configs[@]}"; do [ -f "\(c" ] && grep -Eq "hyprscroll\vert{}trigger\.hyprscroll" "\)c" && echo "LEFTOVER CONFIG: \$c" && found=1; done
-  [ "\$found" -eq 0 ] && echo "CLEAN: omarchy-hyprscroll-easyconfig is completely removed (Sens: \$(hyprctl -j hypr-autoscroll 2>/dev/null | jq -r ".sensitivity // \"N/A\""))."
+  for f in "${files[@]}"; do [ -e "$f" ] && echo "LEFTOVER FILE: $f" && found=1; done
+  for c in "${configs[@]}"; do [ -f "$c" ] && grep -Eq "hyprscroll|trigger\.hyprscroll" "$c" && echo "LEFTOVER CONFIG: $c" && found=1; done
+  [ "$found" -eq 0 ] && echo "CLEAN: omarchy-hyprscroll-easyconfig is completely removed (Sens: $(hyprctl -j hypr-autoscroll 2>/dev/null | jq -r ".sensitivity // \"N/A\""))."
 '
 ```
