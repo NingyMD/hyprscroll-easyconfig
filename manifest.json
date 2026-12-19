@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.ningymd.hyprscroll-easyconfig",
+  "name": "HyprScroll EasyConfig",
+  "version": "1.2.0",
+  "author": "NingyMD",
+  "license": "MIT",
+  "description": "Hover-scroll tuner and preset manager for hypr-autoscroll inside the Omarchy menu.",
+  "kinds": [
+    "service",
+    "panel"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "panel": "Panel.qml"
+  }
+}
